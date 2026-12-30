@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,200;1,300&family=Raleway:wght@200&display=swap">
+<style>
+:root{--dark:#171514;--art:#171514;--design:#171514;--text:#eee9e2;--quiet:#b9b1a8;--marker:#d93f3c;--opening:#232226;--gold:#cc8526;--bar:60px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--dark);color:var(--text);font:300 17px/1.6 Jost,"Century Gothic","Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+h1,h2{font-weight:200}
+a{color:inherit}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;min-height:var(--bar);display:flex;justify-content:center;align-items:center;background:var(--dark);font-size:11.3px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+nav a{text-decoration:none;padding:12px 2px}
+nav a+a{margin-left:28px}
+nav a[aria-current]{font-weight:500}
+nav a:hover,nav a[aria-current]{color:var(--gold)}
+nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+
+.opening{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - var(--bar));display:grid;place-items:center;padding:90px 24px;color:#fff;text-align:center;background:var(--opening)}
+.opening>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.15) blur(3px);transform:scale(1.04)}
+.opening::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#0000004d 1px,transparent 1.5px) 50% 50%/22px 22px,linear-gradient(#ffffff0d,transparent 45%,var(--dark))} /* faint dots over a soft fade into the next section */
+.small{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+.opening>div{display:grid;grid-template-rows:1fr auto 1fr} /* equal space above and below keeps the typing text in the middle */
+.opening .small{grid-row:1;align-self:end;font-size:18px}
+.opening h1{grid-row:3;font-size:.625em;font-weight:300;line-height:1.5;letter-spacing:.1em;text-transform:lowercase;margin:40px 0 0;white-space:pre-line;text-wrap:balance}
+.typing{grid-row:2;color:var(--gold);display:grid;font-kerning:none;margin:32px 0;font-family:Raleway,Jost,sans-serif;font-size:min(6.53vw,5.73rem);font-weight:200;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.typing>*{grid-area:1/1}
+.off{visibility:hidden}
+.on{border-right:1px solid;margin-right:-1px}
+.scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:6px 14px;text-align:center;font-size:10px;letter-spacing:.06em}
+.scroll:hover{color:var(--gold)}
+.arrow{display:block;width:10.7px;height:10.7px;margin:4px auto 10px;border:solid;border-width:0 1px 1px 0;transform:rotate(45deg);animation:hover 1.8s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(8px) rotate(45deg)}}
+
+.statement{position:relative;background:var(--dark);color:#fff;padding:clamp(100px,15vw,210px) clamp(56px,16vw,300px);text-align:center}
+.statement p{max-width:36em;margin:auto;font-size:clamp(15px,1.42vw,1.33rem);font-weight:300;line-height:1.6;text-wrap:pretty}
+.statement p+p{margin-top:1.6em}
+.marker{position:absolute;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;background:var(--marker);color:#fff;padding:20px 9px;font-size:13px;text-decoration:none}
+
+.portfolio{background:var(--art);padding:clamp(64px,8vw,120px) clamp(20px,3vw,56px)}
+.portfolio>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.portfolio.design{background:radial-gradient(circle,#d3d3d30e 1px,transparent 1.5px) 50% 0/22px 22px var(--design)}
+.portfolio.art{background:radial-gradient(circle,#000 1px,transparent 1.5px) 50% 0/22px 22px var(--art)}
+.portfolio.full{min-height:calc(100vh - var(--bar))}
+.intro{text-align:center;margin-bottom:clamp(36px,5vw,72px)}
+.intro h2{font-size:clamp(1.9rem,3.4vw,3rem);letter-spacing:-.01em;line-height:1.2;margin:10px 0}
+.quiet{color:var(--quiet)}
+.intro .small{font-size:24px;font-weight:400;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(20px,3.6vw,64px)}
+.card{display:block;width:100%;align-self:start;text-decoration:none}
+.frame{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0004}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.03)}
+.name{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-weight:400}
+.bold{font-weight:500;margin-bottom:2px}
+.card .quiet{display:block;font-size:15px}
+.more{text-align:right;margin-top:40px}
+.more a{display:inline-block;padding:13px 28px;border:1px solid #fff4;border-radius:99px;color:#fff;font-weight:400;text-decoration:none}
+.more a:hover{background:var(--gold);border-color:var(--gold)}
+.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:44px}
+.kinds a{padding:9px 20px;border:1px solid #fff4;border-radius:99px;text-decoration:none}
+.kinds a[aria-current]{background:var(--text);color:var(--dark)}
+
+.resume{--gap:clamp(20px,3vw,40px);background:var(--dark);padding:clamp(72px,9vw,128px) clamp(20px,3vw,56px)}
+.resume>*{max-width:1120px;margin-left:auto;margin-right:auto}
+.resume h2,.row,.line,.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--gap)}
+.items{grid-template-columns:repeat(3,minmax(0,1fr))}
+.line{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,2.1fr);--gap:24px}
+.line b{font-weight:400}
+.line a{text-decoration-thickness:1px;text-underline-offset:4px}
+.line a:hover{color:var(--gold)}
+.where{margin-right:4px}
+.line>span:nth-child(3){text-wrap:balance}
+.when{font-size:12.5px;font-style:italic;opacity:.65;white-space:nowrap}
+.resume h2{font-size:24px;font-weight:400;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:56px}
+.resume h2 i{font-style:normal}
+.resume h2 span{grid-column:2/-1}
+.row+.row{margin-top:56px}
+.row>:last-child{grid-column:2/-1}
+.row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.about{font-size:14.4px;display:flex;flex-direction:column;gap:16px}
+.about p{max-width:36em}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:auto;font-weight:400}
+.lines{font-size:15px;line-height:1.6}
+.line+.line{margin-top:20px}
+.line:not(:has(p)){grid-template-columns:minmax(0,1.35fr) minmax(0,1.2fr) minmax(0,1.2fr)}
+.line:has(p)+.line{margin-top:32px}
+.items{row-gap:12px}
+.row h3{font-size:13px;line-height:24px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:#b3aba2}
+footer{background:var(--dark);color:#b3aba2;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:28px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+
+dialog{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:94vh;text-align:center}
+dialog::backdrop{background:#0d0b0aeb}
+dialog img{max-width:92vw;max-height:80vh;margin:0 auto 14px}
+dialog button{margin:10px;padding:8px 20px;border:1px solid #fff;border-radius:99px}
+#reader{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;background:var(--dark);color:var(--text);text-align:left;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:80px}
+html:has(#reader[open]){overflow:hidden}
+#reader img{max-width:100%;max-height:none;margin:0}
+#reader .leave{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;background:var(--dark);padding:10px clamp(12px,3vw,40px)}
+#reader .leave button{margin:0;border-color:#fff4;font-size:14px;font-weight:400}
+#reader .leave button:hover{background:var(--gold);border-color:var(--gold)}
+#reader article{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,72px) 24px 140px;font-size:18px;line-height:1.75}
+#story:focus{outline:0}
+#reader header{margin-bottom:44px}
+#reader h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+#reader header p{margin-top:16px;color:var(--gold);font-size:15px;font-weight:400}
+.body>*+*,.body li>*,.body details>*+*,.body .indent>*+*,.body .callout>div>*+*,.body blockquote>*,.body .columns>div>*+*{margin-top:1.1em}
+.body h2,.body h3,.body h4,.body h5{font-weight:400;line-height:1.3;color:#fff}
+.body h5{margin:0}
+.body h2{font-size:1.75em}.body h3{font-size:1.38em}.body h4{font-size:1.15em}.body h5{font-size:1em}
+.body>h2{margin-top:2em}.body>h3,.body>h4,.body>h5{margin-top:1.7em}
+.body strong{font-weight:500}
+.body a{text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.body a:hover{color:var(--gold)}
+.body ul,.body ol{margin-bottom:0;padding-left:1.4em}
+.body li+li{margin-top:.4em}
+.body li>ul,.body li>ol{margin-top:.4em}
+.body li::marker{color:var(--gold)}
+.body .todo{list-style:none;padding-left:0}.body .todo .todo{padding-left:1.6em}
+.body input{accent-color:var(--gold)}
+.body .indent{padding-left:1.4em;margin-top:.8em}
+.body blockquote{margin-left:0;margin-right:0;padding:.2em 0 .2em 1.2em;border-left:2px solid var(--gold);font-size:1.12em}
+.body .callout{display:flex;gap:14px;padding:18px 20px;border-radius:14px;background:#ffffff0f}
+.body .callout>div{min-width:0;flex:1}
+.body hr{border:0;border-top:1px solid #fff3;margin-top:2.4em;margin-bottom:2.4em}
+.body figure{margin-left:0;margin-right:0;margin-bottom:0}
+.body>figure{margin-top:2em;margin-bottom:2em}
+.body figure img{margin:0 auto!important;border-radius:14px}
+.body .narrow img{max-width:min(100%,420px)!important}
+.body .cover{width:100%;max-height:70vh!important;object-fit:cover;border-radius:18px;margin-bottom:2.4em!important}
+.body figcaption{margin-top:10px;color:var(--quiet);font-size:14.5px;text-align:center}
+.body video,.body audio{display:block;width:100%;border-radius:14px}
+.body iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.body pre{margin-bottom:0;padding:18px 20px;border-radius:14px;background:#0005;overflow-x:auto;font-size:14.5px;line-height:1.6}
+.body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+.body :not(pre)>code{padding:2px 6px;border-radius:5px;background:#ffffff17}
+.body summary{cursor:pointer}.body summary>*{display:inline}
+.body details>:not(summary){margin-left:1.2em}
+.body .columns{display:grid;grid-template-columns:var(--columns);gap:32px}
+.body .table-box{overflow-x:auto}
+.body table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.body th,.body td{padding:10px 14px;border:1px solid #fff3;text-align:left;vertical-align:top}
+.body th{font-weight:500;background:#ffffff0d}
+.body .bookmark{display:block;padding:16px 20px;border:1px solid #fff3;border-radius:14px;text-decoration:none}
+.body .bookmark>*{display:block}.body .bookmark span,.body .bookmark small{color:var(--quiet);font-size:14px;margin-top:4px}
+.body .contents{all:unset;display:block;margin-top:1.1em}
+.body .contents a{display:block;margin:0;padding:3px 0;font-size:16px;text-transform:none;letter-spacing:0}
+.body .contents .h3{padding-left:1.2em}.body .contents .h4,.body .contents .h5{padding-left:2.4em}
+.ink-gray{color:#a8a29b}.ink-brown{color:#c9a184}.ink-orange{color:#e59a54}.ink-yellow{color:#e0bd55}.ink-green{color:#86ba96}.ink-blue{color:#83b4dc}.ink-purple{color:#b99bdc}.ink-pink{color:#dd92b8}.ink-red{color:#ec8480}
+.body [class*="bg-"]{border-radius:6px}.body :is(p,h2,h3,h4,h5,blockquote)[class*="bg-"]{padding:8px 14px}.body span[class*="bg-"]{padding:1px 4px}
+.bg-gray{background:#4a4744!important}.bg-brown{background:#54402f!important}.bg-orange{background:#5e3d1c!important}.bg-yellow{background:#544519!important}.bg-green{background:#29472f!important}.bg-blue{background:#22425a!important}.bg-purple{background:#432f5a!important}.bg-pink{background:#572b43!important}.bg-red{background:#5e2b29!important}
+.noPicture{display:grid;place-items:center;height:100%;padding:28px;text-align:center;font-size:1.5em;font-weight:200;line-height:1.3;border:1px solid #fff3;border-radius:18px}
+.missing{display:grid;place-items:center;padding:20px;height:100%;min-height:160px;border:2px dashed var(--marker);color:var(--marker)}
+#problem{position:fixed;inset:auto 16px 16px;margin:auto;max-width:640px;background:#fff4d6;color:#3b2a00;border:2px solid #b97a00;padding:16px 20px;z-index:9;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:1000px){.line{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr)}.line p{grid-column:1/-1;max-width:44em;margin-top:6px}}
+@media(max-width:800px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resume h2,.row{grid-template-columns:1fr;row-gap:16px}
+  .resume h2 span,.row>:last-child{grid-column:1}
+  .row img{max-width:240px}
+  .body .columns{grid-template-columns:1fr;gap:1.1em}
+}
+@media(max-width:500px){.typing{font-size:9vw}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.cards,.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.arrow{animation:none}}
+</style>
+</head>
+<body>
+<nav id="menu" aria-label="Main"></nav>
+<main><div id="home"></div><div id="full" hidden></div></main>
+<footer id="foot"></footer>
+<dialog id="big" aria-label="Picture"><div id="bigBox"></div><button id="close">Close</button></dialog>
+<dialog id="reader" aria-label="Article"><div class="leave"><button id="leave">Close</button></div><article id="story" tabindex="-1"></article></dialog>
+<div id="problem" role="alert" hidden></div>
+<script>
+// You do not need to edit this file. Change master.json and the page.json files instead.
+const $ = id => document.getElementById(id);
+function el(tag, cls, ...kids){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.append(...kids.filter(Boolean));
+  return e;
+}
+let master = null, lastMaster = '';
+const parts = new Map();   // folder -> { box, text, data }
+const good = new Map();    // project folder -> its last correct text file
+const fresh = Date.now();  // a refresh always loads new pictures
+const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+const menu = () => (master?.menu || []).filter(m => m.folder);
+const find = x => menu().find(m => same(m.folder, x)) || menu().find(m => same(m.name, x));
+const address = (...bits) => '#' + bits.map(encodeURIComponent).join('/');
+
+// #art = that section on the long page, #art/all = its full page, #art/all/Painting = one category
+// #art/read/my-article = that article, open on top of the page it was clicked on
+let behind = null;         // the address of the page under the open article
+function place(hash = location.hash){
+  let bits = [];
+  try { bits = hash.slice(1).split('/').map(decodeURIComponent); } catch {}
+  const item = find(bits[0] || '') || menu()[0];
+  if (item && bits[1] === 'read' && bits[2]) return { ...place(behind ?? address(item.folder)), article: [item.folder, ...bits.slice(2)].join('/'), from: item };
+  return { item, full: bits[1] === 'all' && parts.get(item?.folder)?.data?.type === 'portfolio', kind: bits[2] || '' };
+}
+function link(text, href, cls){
+  if (!text) return '';
+  href = (href || '').trim();
+  const item = href && find(href.replace(/^#/, ''));
+  if (item) href = address(item.folder);
+  else if (/^www\./i.test(href)) href = 'https://' + href;
+  else if (/^[^\s@/:]+@[^\s@/]+$/.test(href)) href = 'mailto:' + href;
+  if (!/^(https?:|mailto:|tel:|#)/i.test(href)) return el('span', cls, text);
+  const a = el('a', cls, text);
+  a.href = href;
+  if (/^http/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
+// "resume.pdf" means the file of that name in the same folder as page.json
+const onPage = (href, folder) => /^[^/:]+\.pdf$/i.test((href || '').trim()) ? new URL(`pages/${encodeURIComponent(folder)}/${encodeURIComponent(href.trim())}`, location.href).href : href;
+function picture(file, alt, folder, version = fresh){
+  const img = el('img');
+  img.alt = alt || '';
+  img.onerror = () => img.replaceWith(el('span', 'missing', `Picture not found: ${file} (it should be in pages/${folder})`));
+  img.src = /^https?:/i.test(file) ? file : `pages/${folder.split('/').map(encodeURIComponent).join('/')}/${encodeURIComponent(file)}?v=${version}`;
+  return img;
+}
+const facts = p => [p.title, p.materials, p.date].filter(Boolean).join(" / "); // Artwork Name / Materials / Date created
+function card(p, i){
+  const art = p.materials || p.date;
+  const web = /^(https?:|www\.)/i.test(p.link || '');
+  const [section, ...rest] = p.folder.split('/');
+  const c = p.article ? link(' ', address(section, 'read', ...rest), 'card') : web ? link(' ', p.link, 'card') : el('button', 'card');
+  c.replaceChildren(...[
+    el('span', 'frame', p.picture ? picture(p.picture, p.article ? '' : p.title, p.folder, p.changed) : p.article && el('span', 'noPicture', p.title || '')),
+    el('span', art ? 'name bold' : 'name', p.title || '', p.article ? el('span', 'quiet', 'Read') : web && el('span', '', '↗')),
+    p.materials && el('span', 'quiet', p.materials), p.date && el('span', 'quiet', p.date), p.description && el('span', 'quiet', p.description)].filter(Boolean));
+  if (!web && !p.article) c.onclick = () => {
+    $('bigBox').replaceChildren(...[p.picture && picture(p.picture, p.title, p.folder, p.changed), el('p', '', [facts(p), p.description].filter(Boolean).join(' · '))].filter(Boolean));
+    $('big').showModal();
+  };
+  return c;
+}
+function cards(list, columns){
+  const g = el('div', 'cards', ...list.map(card));
+  g.style.setProperty('--n', columns);
+  return g;
+}
+const intro = d => el('div', 'intro', d.smallText && el('p', 'small quiet', d.smallText), d.heading && el('h2', '', d.heading), d.text && el('p', 'quiet', d.text));
+
+// Types each line, holds it for 3 seconds, deletes it, then types the next one.
+function typing(lines){
+  lines = lines.map(String).filter(Boolean);
+  if (!lines.length) return '';
+  const label = lines.join('. ');
+  lines = lines.map(l => l.replace(/-/g, '\u2060-\u2060')); // never split paper-based over two lines
+  const on = el('span', 'on'), off = el('span', 'off');
+  const box = el('p', 'typing', el('span', '', on, off), ...lines.map(l => el('span', 'off', l))); // the hidden copies keep the space
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', label);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let line = 0, n = still ? lines[0].length : 0, step = 1;
+  (function tick(){
+    const text = lines[line];
+    on.textContent = text.slice(0, n); off.textContent = text.slice(n);
+    let wait = step > 0 ? 65 : 30;
+    if (step > 0 && n >= text.length) {
+      if (lines.length < 2) return;
+      wait = 3000;
+      if (still) { line = (line + 1) % lines.length; n = lines[line].length; }
+      else step = -1;
+    } else if (step < 0 && n <= 0) { line = (line + 1) % lines.length; step = 1; wait = 300; }
+    else n += step;
+    setTimeout(() => (box.isConnected || !n) && tick(), wait);
+  })();
+  return box;
+}
+function scrollDown(text){ // the moving arrow at the bottom of the opening picture
+  if (!text) return '';
+  const arrow = el('span', 'arrow');
+  const b = el('button', 'scroll', text, arrow);
+  b.onclick = () => (b.closest('.opening').nextElementSibling || b.closest('.opening').parentElement.nextElementSibling)?.scrollIntoView();
+  return b;
+}
+const draw = {
+  opening: (d, folder) => [
+    el('section', 'opening', d.picture && picture(d.picture, '', folder),
+      el('div', '', d.smallText && el('p', 'small', d.smallText), d.text && (Array.isArray(d.text) ? typing(d.text) : el('p', '', d.text)), d.heading && el('h1', '', d.heading.replace(/ \/ /g, '\u00a0/ ')), scrollDown(d.scrollText))),
+    d.statement && el('section', 'statement', ...[d.statement].flat().map(t => el('p', '', t)), link(d.markerText, d.markerLink, 'marker'))],
+  portfolio: (d, folder) => {
+    let pinned = d.projects.filter(p => p.pinned === true);
+    if (!pinned.length) pinned = d.projects.slice(0, 3);
+    const more = link(d.moreText || 'More', address(folder, 'all'));
+    more.setAttribute('aria-label', `${d.moreText || 'More'}: ${d.smallText || folder}`);
+    return [el('section', `portfolio ${folder}`, intro({ ...d, heading: '' }), cards(pinned, Math.min(Math.max(pinned.length, 3), 4)), el('div', 'more', more))];
+  },
+  resume: (d, folder) => [el('section', 'resume',
+    el('h2', '', el('span', '', d.heading, ' ', d.headingItalic && el('i', '', d.headingItalic))),
+    el('div', 'table',
+      el('div', 'row', el('div', '', d.picture && picture(d.picture, master.siteName, folder)),
+        el('div', 'about', ...[].concat(d.text || []).map(t => el('p', '', t)), el('div', 'links', ...(d.links || []).map(l => link(l.name, onPage(l.link, folder)))))),
+      ...(d.sections || []).map(s => el('div', 'row', el('h3', '', s.name),
+        el('div', 'lines', ...(s.rows || []).map(r => el('div', 'line', el('span', '', el('b', '', link(r.place, r.link))), el('span', '', r.location && el('span', 'where', r.location), ' ', r.when && el('span', 'when', r.when)), el('span', '', r.what), d.showDetails !== false && r.details && el('p', 'quiet', r.details))),
+          s.items?.length && el('div', 'items', ...s.items.map(x => el('span', '', x))))))))]
+};
+// An article is article.html in its project folder, made from a Notion page by notion.py.
+let reading = '';
+async function openReader(folder){
+  const p = parts.get(folder.split('/')[0])?.data?.projects?.find(p => p.folder === folder && p.article);
+  const now = folder + (p ? JSON.stringify(p) : '');
+  if (!$('reader').open) { $('reader').showModal(); reading = ''; }
+  if (now === reading) return;
+  const update = reading.startsWith(folder + '{');
+  reading = now;
+  const top = el('header', '', el('h1', '', p?.title || (p ? '' : 'This article is not here')), p?.date && el('p', '', p.date));
+  const body = el('div', 'body');
+  if (p) try {
+    const page = new DOMParser().parseFromString(await read(`pages/${folder}/article.html`), 'text/html');
+    const base = `pages/${folder.split('/').map(encodeURIComponent).join('/')}/`;
+    for (const [tag, name] of [['[src]', 'src'], ['a[href]', 'href']]) for (const e of page.querySelectorAll(tag)) {
+      const v = e.getAttribute(name);
+      if (/^(files\/|cover\.)/.test(v)) e.setAttribute(name, `${base}${v}?v=${p.article}`);
+    }
+    body.append(...page.body.childNodes);
+  } catch (e) { body.append(el('p', '', 'The article could not be loaded. Please try again.')); if (reading === now) reading = folder; }
+  if (!reading.startsWith(folder)) return; // another article was opened meanwhile
+  $('story').replaceChildren(top, body);
+  if (!update) { $('reader').scrollTop = 0; $('story').focus({ preventScroll: true }); }
+  mark();
+}
+function drawFull(){
+  const { item, full, kind } = place();
+  $('home').hidden = full; $('full').hidden = !full;
+  if (full) {
+    const f = item.folder, d = parts.get(f).data, all = d.projects || [];
+    const kinds = d.tabs, now = kinds.find(k => same(k, kind)), shown = all.filter(p => !now || p.tab === now);
+    const tab = (name, href, on) => { const a = link(name, href); if (on) a.setAttribute('aria-current', 'page'); return a; };
+    $('full').replaceChildren(el('section', `portfolio full ${f}`, d.text && intro({ text: d.text }),
+      kinds.length && el('div', 'kinds', tab('All', address(f, 'all'), !now), ...kinds.map(k => tab(k, address(f, 'all', k), k === now))),
+      shown.length ? cards(shown, 3) : el('p', 'quiet', 'Nothing here yet.')));
+  }
+  mark();
+}
+function mark(){ // underline the menu item of the part on the screen
+  const { item, full } = place();
+  let now = item?.folder;
+  if (!full) {
+    now = menu()[0]?.folder;
+    for (const [f, p] of parts) if (p.box.getBoundingClientRect().top < innerHeight * .4) now = f;
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) now = menu().at(-1)?.folder;
+  }
+  [...$('menu').children].forEach((a, i) => menu()[i]?.folder === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  document.title = [$('reader').open ? $('story').querySelector('h1')?.textContent : full && item.name, master?.siteName].filter(Boolean).join(' | ') || 'Website';
+}
+function go(behavior){
+  const { article } = place();
+  if (article) { openReader(article); return; }
+  if ($('reader').open) $('reader').close();
+  const still = behind !== null && location.hash === behind;
+  behind = null;
+  if (still) { mark(); return; } // an article was closed and the page underneath has not moved
+  const wasFull = !$('full').hidden;
+  drawFull();
+  const { item, full } = place();
+  if (full) { if (!wasFull) scrollTo({ top: 0, behavior: 'instant' }); return; }
+  const top = item === menu()[0] ? 0 : parts.get(item.folder).box.getBoundingClientRect().top + scrollY - $('menu').offsetHeight;
+  scrollTo({ top, behavior: wasFull ? 'instant' : behavior });
+}
+function drawMaster(){
+  for (const n of ['dark', 'opening', 'gold', 'art', 'design', 'marker']) {
+    const c = master.colours?.[n];
+    CSS.supports('color', c || '') ? document.documentElement.style.setProperty('--' + n, c) : document.documentElement.style.removeProperty('--' + n);
+  }
+  const logo = menu().length ? link(master.logo, address(menu()[0].folder), 'logo') : '';
+  if (logo) logo.setAttribute('aria-label', `${master.siteName || master.logo}, back to the top`);
+  $('menu').replaceChildren(...menu().map(m => link(m.name || m.folder, address(m.folder))), logo);
+  $('foot').replaceChildren(...[link(master.email, master.email), master.footer && el('span', '', master.footer)].filter(Boolean));
+  const old = new Map(parts);
+  parts.clear();
+  for (const m of menu()) parts.set(m.folder, { ...(old.get(m.folder) || { box: el('div') }), text: null });
+  $('home').replaceChildren(...[...parts.values()].map(p => p.box));
+}
+function problem(msg){ if ($('problem').textContent !== msg) $('problem').textContent = msg; $('problem').hidden = !msg; }
+async function read(file){
+  const get = () => fetch(file.split('/').map(encodeURIComponent).join('/'), { cache: 'no-store' });
+  const again = () => new Promise(done => setTimeout(done, 400)).then(get);
+  let r;
+  try { r = await get().catch(again).catch(again); } // one missed answer is not a stopped website
+  catch { throw 'The website is not running.\nOn a Mac, double-click "Start Website.command" (on Windows, "Start Website.bat") and keep its window open.'; }
+  if (!r.ok) throw `Cannot find ${file}.\nCheck that the folder and file names are spelled exactly as they are written in master.json or page.json.`;
+  return r.text();
+}
+function parse(text, file){
+  try { return JSON.parse(text); }
+  catch (e) {
+    const m = String(e.message), pos = m.match(/position (\d+)/);
+    const line = m.match(/line (\d+)/)?.[1] || (pos && text.slice(0, +pos[1]).split('\n').length);
+    throw `There is a small typing mistake in ${file}` + (line ? `, on line ${line} or the line above it.` : '.') +
+      '\nUsually it is a missing comma or a missing " mark. Fix it and save; this message goes away by itself.';
+  }
+}
+// Each project is its own folder with one text file and one picture. website.py lists the folders
+// in pages/projects.json. With "tabs": true in page.json, the folders holding projects are the tabs.
+const tabName = f => f.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase()); // game-art -> Game Art
+async function projects(found, errors){
+  const list = await Promise.all((found?.projects || []).map(async ({ folder, tab, text, picture, changed, article }) => {
+    const file = `pages/${folder}/${text}`;
+    try { good.set(folder, text ? parse(await read(file), file) : {}); }
+    catch (e) { errors.push(typeof e === 'string' ? e : `Something in ${file} is not in the expected form.`); }
+    return good.has(folder) && { ...good.get(folder), folder, tab: tabName(tab), picture, changed, article };
+  }));
+  return list.filter(Boolean);
+}
+async function check(){
+  const errors = [];
+  let changed = false;
+  try {
+    const text = await read('master.json');
+    if (text !== lastMaster) { master = parse(text, 'master.json'); lastMaster = text; drawMaster(); changed = true; }
+  } catch (e) { errors.push(typeof e === 'string' ? e : 'Something in master.json is not in the expected form.'); }
+  let found = null;
+  try { found = parse(await read('pages/projects.json'), 'pages/projects.json'); }
+  catch (e) { errors.push(typeof e === 'string' ? e : 'The list of projects could not be read.'); }
+  await Promise.all([...parts].map(async ([folder, part]) => {
+    const file = `pages/${folder}/page.json`;
+    try {
+      const d = parse(await read(file), file);
+      if (d.type === 'portfolio') {
+        if (!found) return; // keep what is on the screen until the list can be read
+        d.projects = await projects(found[folder], errors);
+        d.tabs = d.tabs === true ? (found[folder]?.tabs || []).map(tabName) : [];
+      }
+      const text = JSON.stringify(d);
+      if (text === part.text) return;
+      if (!Object.hasOwn(draw, d.type)) throw `"type" in ${file} must be "opening", "portfolio" or "resume".`;
+      part.box.replaceChildren(...draw[d.type](d, folder).filter(Boolean));
+      part.data = d; part.text = text; changed = true;
+    } catch (e) { errors.push(typeof e === 'string' ? e : `Something in ${file} is not in the expected form. Compare it with another page.json.`); }
+  }));
+  if (changed && master) {
+    drawFull();
+    if ($('reader').open && place().article) openReader(place().article);
+  }
+  problem(errors[0] || '');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (a.closest('#story')) { document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView(); return; }
+  if (place(a.getAttribute('href')).article) behind = location.hash;
+  if (a.getAttribute('href') !== location.hash) history.pushState(null, '', a.getAttribute('href'));
+  go('smooth');
+});
+addEventListener('popstate', () => go('instant'));
+addEventListener('scroll', mark, { passive: true });
+$('close').onclick = () => $('big').close();
+$('leave').onclick = () => $('reader').close();
+$('reader').onclose = () => { // Close and Esc go back to the page underneath
+  if (!place().article) return;
+  if (behind !== null) return history.back();
+  history.replaceState(null, '', address(place().from.folder));
+  go('instant');
+};
+$('big').onclick = e => { if (e.target === $('big')) $('big').close(); };
+// On your own PC the page looks for changes every second. Online it loads once.
+const onPC = ['localhost', '127.0.0.1'].includes(location.hostname);
+(async function loop(first){
+  await check();
+  if (first && location.hash && master) go('instant');
+  if (onPC) setTimeout(loop, 1000);
+})(true);
+</script>
+</body>
+</html>

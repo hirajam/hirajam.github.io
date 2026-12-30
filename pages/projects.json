@@ -1,0 +1,135 @@
+{
+ "art": {
+  "tabs": [],
+  "projects": [
+   {
+    "folder": "art/art-project-1",
+    "tab": "",
+    "text": "art-project-1.json",
+    "picture": "art-project-1.jpeg",
+    "changed": 1798583387
+   },
+   {
+    "folder": "art/art-project-2",
+    "tab": "",
+    "text": "art-project-2.json",
+    "picture": "art-project-2.jpeg",
+    "changed": 1798583478
+   },
+   {
+    "folder": "art/art-project-3",
+    "tab": "",
+    "text": "art-project-3.json",
+    "picture": "art-project-3.jpeg",
+    "changed": 1774986955
+   },
+   {
+    "folder": "art/art-project-4",
+    "tab": "",
+    "text": "art-project-4.json",
+    "picture": "art-project-4.jpeg",
+    "changed": 1794144775
+   },
+   {
+    "folder": "art/art-project-5",
+    "tab": "",
+    "text": "art-project-5.json",
+    "picture": "art-project-5.jpeg",
+    "changed": 1795819274
+   },
+   {
+    "folder": "art/art-project-6",
+    "tab": "",
+    "text": "art-project-6.json",
+    "picture": "art-project-6.jpeg",
+    "changed": 1774986935
+   },
+   {
+    "folder": "art/art-project-7",
+    "tab": "",
+    "text": "art-project-7.json",
+    "picture": "art-project-7.jpeg",
+    "changed": 1774992959
+   },
+   {
+    "folder": "art/art-project-8",
+    "tab": "",
+    "text": "art-project-8.json",
+    "picture": "art-project-8.jpg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "art/art-project-9",
+    "tab": "",
+    "text": "art-project-9.json",
+    "picture": "art-project-9.jpg",
+    "changed": 1798568630
+   }
+  ]
+ },
+ "design": {
+  "tabs": [
+   "design",
+   "game-art"
+  ],
+  "projects": [
+   {
+    "folder": "design/design/design-project-1",
+    "tab": "design",
+    "text": "design-project-1.json",
+    "picture": "design-project-1.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/design-project-2",
+    "tab": "design",
+    "text": "design-project-2.json",
+    "picture": "design-project-2.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/design-project-3",
+    "tab": "design",
+    "text": "design-project-3.json",
+    "picture": "design-project-3.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/design-project-4",
+    "tab": "design",
+    "text": "design-project-4.json",
+    "picture": "design-project-4.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/design-project-5",
+    "tab": "design",
+    "text": "design-project-5.json",
+    "picture": "design-project-5.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/design-project-6",
+    "tab": "design",
+    "text": "design-project-6.json",
+    "picture": "design-project-6.svg",
+    "changed": 1798568630
+   },
+   {
+    "folder": "design/design/task-creation-case-study",
+    "tab": "design",
+    "text": "article.json",
+    "picture": "cover.png",
+    "changed": 1798637309,
+    "article": 1798637311
+   },
+   {
+    "folder": "design/game-art/xyz-1",
+    "tab": "game-art",
+    "text": "design-project-1.json",
+    "picture": "design-project-1.svg",
+    "changed": 1798568630
+   }
+  ]
+ }
+}

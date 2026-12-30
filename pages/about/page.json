@@ -1,0 +1,119 @@
+{
+  "type": "resume",
+  "heading": "Lets connect,",
+  "headingItalic": "and say hi.",
+  "picture": "artist.jpg",
+  "text": [
+    "I'm Hira, a London-based artist and designer working across contemporary art, visual research and digital design. I recently completed an MA in Creative and Cultural Industries at SOAS, University of London.",
+    "During a research internship at Museum Rietberg in Zurich, I studied South Asian miniature paintings through their provenance, archival records, display histories and original viewing contexts. This research informed an exhibition proposal exploring how historical and cultural context might shape contemporary display.",
+    "I also bring over a decade of experience across game art, visual design and digital products. My wider work has involved leading creative teams, running design discoveries, and project management."
+  ],
+  "links": [
+    {
+      "name": "Email",
+      "link": "hira.jqaiser@gmail.com"
+    },
+    {
+      "name": "Instagram",
+      "link": "https://www.instagram.com/impressionist_inthemaking/"
+    },
+    {
+      "name": "",
+      "link": ""
+    }
+  ],
+  "showDetails": false,
+  "sections": [
+    {
+      "name": "Projects",
+      "rows": [
+        {
+          "place": "SOAS Art Pod",
+          "link": "https://open.spotify.com/show/0341ipSqwFlqXk3g3W0kIp",
+          "what": "Co-Developer and Co-Host",
+          "location": "London",
+          "when": "June 2026 - Present",
+          "details": "Co-developing a podcast initiative connecting students and professionals across creative practice, museums and the arts, creating opportunities to exchange knowledge and experience."
+        },
+        {
+          "place": "Harvard Art Museums / HI Boston Hostel",
+          "what": "Art History Tour Guide",
+          "location": "Boston",
+          "when": "February - August 2024",
+          "details": "Researched artworks and art-historical contexts and delivered tours to visitors from varied backgrounds."
+        },
+        {
+          "place": "Harvard Museum of Science & Culture",
+          "what": "Sketching Facilitator",
+          "location": "Boston",
+          "when": "May - August 2024",
+          "details": "Facilitated observational drawing activities for children following Gallery Activity Facilitator training."
+        },
+        {
+          "place": "Forbes House Museum",
+          "what": "Collections Volunteer",
+          "location": "Milton",
+          "when": "May - August 2024",
+          "details": "Supported collection cataloging, inventory checks and the addition of new collection records."
+        },
+        {
+          "place": "Girls Make Games - PlayStation HQ",
+          "what": "Counselor",
+          "location": "California",
+          "when": "July - August 2017",
+          "details": "Mentored young participants through an intensive game-development programme, supporting concept development, visual assets, animation and introductory coding."
+        }
+      ]
+    },
+    {
+      "name": "Exhibitions",
+      "rows": [
+        {
+          "place": "“What We Carry & What Remains” Art Exhibition",
+          "what": "Artist & Curatorial Team Member",
+          "location": "SOAS Library, London",
+          "when": "December 26 - January 27",
+          "details": "Part of a four-person curatorial team developing an exhibition around the theme of home. Also exhibited paper-based work exploring Urdu letterforms and memory."
+        },
+        {
+          "place": "858 Art Club - Peckham Levels",
+          "what": "Co-curator",
+          "location": "London",
+          "when": "December 2025",
+          "details": "Co-curated a community-led exhibition bringing together more than 20 artists, with an emphasis on artist participation, accessibility and creating space for different creative voices."
+        }
+      ]
+    },
+    {
+      "name": "Keynote Speaker",
+      "rows": [
+        {
+          "place": "Victoria Library",
+          "what": "On South Asian miniature art",
+          "location": "London",
+          "when": "July 2026",
+          "details": "Presented research on South Asian miniature art and its display across European museum contexts as part of South Asian Heritage Month."
+        },
+        {
+          "place": "Unity 3D, Unite LA",
+          "what": "On how to make games based on a TV show",
+          "location": "Los Angeles",
+          "when": "October 2018",
+          "details": "Presented research on “how to make games based on a TV-show”"
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "rows": [
+        {
+          "place": "SOAS, University of London",   
+          "what": "Art History, Curation, Restitution, Japanese Art, Islamic Art, and Global Contemporary Art",
+          "location": "London",
+          "when": "2026",
+          "details": "Core Focus: Art History, Curation, Restitution, Japanese Art, Islamic Art, Creative Industries, and Global Contemporary Art"
+        }
+      ]
+    }
+  ]
+}

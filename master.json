@@ -1,0 +1,20 @@
+{
+  "siteName": "Hira Jamshed",
+  "logo": "[ H ]",
+  "colours": {
+    "dark": "#171514",
+    "opening": "#232226",
+    "gold": "#cc8526",
+    "art": "#171514",
+    "design": "#171514",
+    "marker": "#d93f3c"
+  },
+  "menu": [
+    { "name": "Home", "folder": "home" },
+    { "name": "Art", "folder": "art" },
+    { "name": "Design", "folder": "design" },
+    { "name": "About", "folder": "about" }
+  ],
+  "email": "hira.jqaiser@gmail.com",
+  "footer": "© 2026 Hira Jamshed"
+}
