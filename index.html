@@ -28,6 +28,13 @@ nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;
 .opening{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - var(--bar));display:grid;place-items:center;padding:90px 24px;color:#fff;text-align:center;background:var(--opening)}
 .opening>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.15) blur(3px);transform:scale(1.04)}
 .opening::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#0000004d 1px,transparent 1.5px) 50% 50%/22px 22px,linear-gradient(#ffffff0d,transparent 45%,var(--dark))} /* faint dots over a soft fade into the next section */
+.opening>img.texture{filter:none;transform:none}
+.opening:has(>.texture){background:#0b0a0a}
+.opening:has(>.texture)::before{background:radial-gradient(circle,#e8d5c01f 1px,transparent 1.5px) 50% 50%/22px 22px,radial-gradient(ellipse 60% 45% at 50% 50%,#0b0a0a99,transparent),linear-gradient(#ffffff14,transparent 45%,var(--dark))} /* dots, calm behind the words, and a soft fade into the next section */
+/* the opening reaches up behind the menu, which is see-through until the page is scrolled */
+#home>div:first-child>.opening{margin-top:calc(-1*var(--bar));min-height:100vh;padding-top:calc(90px + var(--bar))}
+nav{transition:background-color .35s}
+.atTop nav{background:#17151473}
 .small{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
 .opening>div{display:grid;grid-template-rows:1fr auto 1fr} /* equal space above and below keeps the typing text in the middle */
 .opening .small{grid-row:1;align-self:end;font-size:18px}
@@ -61,7 +68,7 @@ nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;
   #home .portfolio{--gap:clamp(20px,3.6vw,64px);--tall:max(240px,100vh - var(--bar) - 265px)}
   #home :is(.cards,.more){max-width:min(1240px,var(--tall)*.8*var(--n,3) + var(--gap)*(var(--n,3) - 1))}
 }
-.portfolio.full{min-height:calc(100vh - var(--bar))}
+.portfolio.full{min-height:calc(100vh - var(--bar));padding-top:36px}
 .intro{text-align:center;margin-bottom:clamp(36px,5vw,72px)}
 .intro h2{font-size:clamp(1.9rem,3.4vw,3rem);letter-spacing:-.01em;line-height:1.2;margin:10px 0}
 .quiet{color:var(--quiet)}
@@ -71,6 +78,7 @@ nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;
 @media(min-width:801px){.cards>.card:only-child{grid-column:2}} /* one project alone stands in the middle */
 .frame{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0004}
 .frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.whole img{object-fit:contain;clip-path:inset(1px)}
 .card:hover img{transform:scale(1.03)}
 .name{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-weight:400}
 .bold{font-weight:500;margin-bottom:2px}
@@ -80,8 +88,13 @@ nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;
 .more{text-align:right;margin-top:40px}
 .more a{display:inline-block;padding:13px 28px;border:1px solid #fff4;border-radius:99px;color:#fff;font-weight:400;text-decoration:none}
 .more a:hover{background:var(--gold);border-color:var(--gold)}
-.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:44px}
-.kinds a{padding:9px 20px;border:1px solid #fff4;border-radius:99px;text-decoration:none}
+@media(min-width:801px){ /* smaller previews on the full Design page: 4 in a row */
+  .design.full .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,3.4vw,48px) clamp(16px,2.45vw,35px)}
+  .design.full .cards>.card:only-child{grid-column:auto}
+}
+@media(min-width:801px) and (max-width:1050px){.design.full .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin-bottom:36px}
+.kinds a{min-width:128px;text-align:center;font-size:12.75px;padding:6.75px 32px;border:1px solid #fff4;border-radius:99px;text-decoration:none}
 .kinds a[aria-current]{background:var(--text);color:var(--dark)}
 
 .resume{--gap:clamp(20px,3vw,40px);background:var(--dark);padding:clamp(72px,9vw,128px) clamp(20px,3vw,56px)}
@@ -241,8 +254,9 @@ html:has(#reader[open]){overflow:hidden}
   .body .part>.label{margin-bottom:24px}
   .body .pictures{margin-top:36px;margin-bottom:36px}
 }
+@media(max-width:500px){.kinds{gap:10px}.kinds a{min-width:0;padding-inline:22px}}
 @media(max-width:500px){.slides{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.slides .turn{justify-self:end}.slides .turn:last-child{justify-self:start}.typing{font-size:calc((100vw - 52px)/11.4)}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.cards,.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.arrow{animation:none}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}html{scroll-behavior:auto}.frame img{transition:none}.arrow{animation:none}}
 </style>
 </head>
 <body>
@@ -308,7 +322,13 @@ let step = null;
 function showBig(p){
   const all = p.pictures || (p.picture ? [p.picture] : []), many = all.length > 1;
   const about = el('p', 'about', [facts(p), p.description].filter(Boolean).join(' · '));
-  if (!many) { step = null; $('bigBox').replaceChildren(...[all[0] && picture(all[0], p.title, p.folder, p.changed), about].filter(Boolean)); return; }
+  if (!many) {
+    step = null;
+    const one = all[0] && picture(all[0], p.title, p.folder, p.changed);
+    if (one && p.background) { one.style.background = p.background; if (p.margin) one.style.padding = '40px'; }
+    $('bigBox').replaceChildren(...[one, about].filter(Boolean));
+    return;
+  }
   const slides = [], stage = el('div', 'stage'), number = el('p', 'number');
   const load = n => slides[n] ||= picture(all[n], `${p.title || 'Picture'}, ${n + 1} of ${all.length}`, p.folder, p.changed);
   const turn = (name, by) => { const b = el('button', 'turn'); b.setAttribute('aria-label', name); b.onclick = () => step(by); return b; };
@@ -330,9 +350,11 @@ function card(p, i){
   const art = p.materials || p.date;
   const web = /^(https?:|www\.)/i.test(p.link || '');
   const [section, ...rest] = p.folder.split('/');
+  const frame = el('span', 'frame', p.picture ? picture(p.small || p.picture, p.article ? '' : p.title, p.folder, p.changed) : p.article && el('span', 'noPicture', p.title || ''));
+  if (p.background) { frame.classList.add('whole'); frame.style.background = p.background; frame.style.padding = p.margin || ''; if (p.position && frame.firstChild) frame.firstChild.style.objectPosition = p.position; }
   const c = p.article ? link(' ', address(section, 'read', ...rest), 'card') : web ? link(' ', p.link, 'card') : el('button', 'card');
   c.replaceChildren(...[
-    el('span', 'frame', p.picture ? picture(p.small || p.picture, p.article ? '' : p.title, p.folder, p.changed) : p.article && el('span', 'noPicture', p.title || '')),
+    frame,
     el('span', art ? 'name bold' : 'name', p.title || '', p.pictures && el('span', 'count', `${p.pictures.length} images`), p.article ? el('span', 'quiet', 'Read') : web && el('span', '', '↗')),
     p.materials && el('span', 'quiet', p.materials), p.date && el('span', 'quiet', p.date), section !== 'design' && p.description && el('span', 'quiet brief', p.description)].filter(Boolean));
   if (!web && !p.article) c.onclick = () => {
@@ -382,9 +404,10 @@ function scrollDown(text){ // the moving arrow at the bottom of the opening pict
   b.onclick = () => (b.closest('.opening').nextElementSibling || b.closest('.opening').parentElement.nextElementSibling)?.scrollIntoView();
   return b;
 }
+const texture = (file, folder) => { const t = picture(file, '', folder); t.className = 'texture'; return t; };
 const draw = {
   opening: (d, folder) => [
-    el('section', 'opening', d.picture && picture(d.picture, '', folder),
+    el('section', 'opening', d.texture ? texture(d.texture, folder) : d.picture && picture(d.picture, '', folder),
       el('div', '', d.smallText && el('p', 'small', d.smallText), d.text && (Array.isArray(d.text) ? typing(d.text) : el('p', '', d.text)), d.heading && el('h1', '', d.heading.replace(/ \/ /g, '\u00a0/ ')), scrollDown(d.scrollText))),
     d.statement && el('section', 'statement', ...[d.statement].flat().map(t => el('p', '', t)), link(d.markerText, d.markerLink, 'marker'))],
   portfolio: (d, folder) => {
@@ -480,6 +503,7 @@ function drawFull(){
 }
 function mark(){ // underline the menu item of the part on the screen
   const { item, full } = place();
+  document.body.classList.toggle('atTop', !full && scrollY < 4 && !!$('home').querySelector(':scope>div:first-child>.opening'));
   let now = item?.folder;
   if (!full) {
     now = menu()[0]?.folder;

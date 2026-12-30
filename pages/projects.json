@@ -52,24 +52,67 @@
     "changed": 1774992959
    },
    {
-    "folder": "art/art-project-8",
+    "folder": "art/art-project-10",
     "tab": "",
-    "text": "art-project-8.json",
-    "picture": "art-project-8.jpg",
-    "changed": 1798568630
+    "text": "art-project-10.json",
+    "picture": "art-project-10.jpeg",
+    "changed": 1798666425,
+    "small": "small.jpg"
    },
    {
-    "folder": "art/art-project-9",
+    "folder": "art/art-project-11",
     "tab": "",
-    "text": "art-project-9.json",
-    "picture": "art-project-9.jpg",
-    "changed": 1798568630
+    "text": "art-project-11.json",
+    "picture": "art-project-11.jpeg",
+    "changed": 1798666315,
+    "small": "small.jpg"
+   },
+   {
+    "folder": "art/art-project-12",
+    "tab": "",
+    "text": "art-project-12.json",
+    "picture": "art-project-12.jpeg",
+    "changed": 1798666315,
+    "small": "small.jpg"
+   },
+   {
+    "folder": "art/art-project-13",
+    "tab": "",
+    "text": "art-project-13.json",
+    "picture": "art-project-13.jpeg",
+    "changed": 1798666315,
+    "small": "small.jpg"
+   },
+   {
+    "folder": "art/art-project-14",
+    "tab": "",
+    "text": "art-project-14.json",
+    "picture": "art-project-14.jpeg",
+    "changed": 1798666316,
+    "small": "small.jpg"
+   },
+   {
+    "folder": "art/art-project-15",
+    "tab": "",
+    "text": "art-project-15.json",
+    "picture": "art-project-15.jpeg",
+    "changed": 1798666316,
+    "small": "small.jpg"
+   },
+   {
+    "folder": "art/art-project-16",
+    "tab": "",
+    "text": "art-project-16.json",
+    "picture": "art-project-16.jpeg",
+    "changed": 1798666316,
+    "small": "small.jpg"
    }
   ]
  },
  "design": {
   "tabs": [
-   "design"
+   "design",
+   "game-art"
   ],
   "projects": [
    {
@@ -221,6 +264,50 @@
     "picture": "1.jpg",
     "changed": 1798663203,
     "small": "small.jpg"
+   },
+   {
+    "folder": "design/game-art/01-gold-rock",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083
+   },
+   {
+    "folder": "design/game-art/02-brain-noodles",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083
+   },
+   {
+    "folder": "design/game-art/03-gold-pouch",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083
+   },
+   {
+    "folder": "design/game-art/04-red-roof-house",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083
+   },
+   {
+    "folder": "design/game-art/05-game-items",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083,
+    "small": "small.png"
+   },
+   {
+    "folder": "design/game-art/06-burger-house",
+    "tab": "game-art",
+    "text": "project.json",
+    "picture": "1.png",
+    "changed": 1798666083,
+    "small": "small.png"
    }
   ]
  }
