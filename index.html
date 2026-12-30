@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artist</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,700;1,200;1,300&family=Raleway:wght@200&family=Roboto+Mono:wght@200&display=swap">
@@ -255,7 +258,21 @@ html:has(#reader[open]){overflow:hidden}
   .body .pictures{margin-top:36px;margin-bottom:36px}
 }
 @media(max-width:500px){.kinds{gap:10px}.kinds a{min-width:0;padding-inline:22px}}
-@media(max-width:500px){.slides{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.slides .turn{justify-self:end}.slides .turn:last-child{justify-self:start}.typing{font-size:calc((100vw - 52px)/11.4)}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.cards,.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.slides{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.slides .turn{justify-self:end}.slides .turn:last-child{justify-self:start}.typing{font-size:calc((100vw - 52px)/8.8)}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){ /* phones: two small previews side by side */
+  .cards{gap:28px 16px}
+  #home .card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)} /* the third one stands in the middle */
+  .frame{border-radius:12px}
+  .first img{max-width:120px;border-radius:12px}
+  .resume h2 i{display:block} /* the second half of the About heading on its own line */
+  .row.first{grid-template-columns:120px minmax(0,1fr);column-gap:18px;row-gap:24px} /* heading beside the photo, level with its lower edge */
+  .first>div:not(.about){grid-area:1/1}
+  .first h2{display:block;grid-area:1/2;align-self:end;margin-bottom:-.35em;font-size:min(24px,(100vw - 180px)/10.4);white-space:nowrap}
+  .first>.about{grid-area:2/1/3/-1}
+  .name{margin-top:10px;font-size:15px;line-height:1.35;align-items:baseline}
+  .card .quiet{font-size:12.5px;line-height:1.45}
+  .card .count{margin-left:8px;font-size:8px;letter-spacing:.08em}
+}
 @media(prefers-reduced-motion:reduce){nav{transition:none}html{scroll-behavior:auto}.frame img{transition:none}.arrow{animation:none}}
 </style>
 </head>
