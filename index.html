@@ -57,12 +57,16 @@ nav .logo{position:absolute;left:28px;margin:0;font-size:17.6px;font-weight:700;
 .intro .small{font-size:24px;font-weight:400;color:#fff}
 .cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(20px,3.6vw,64px)}
 .card{display:block;width:100%;align-self:start;text-decoration:none}
+@media(min-width:801px){.cards>.card:only-child{grid-column:2}} /* one project alone stands in the middle */
 .frame{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0004}
 .frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover img{transform:scale(1.03)}
 .name{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-weight:400}
 .bold{font-weight:500;margin-bottom:2px}
 .card .quiet{display:block;font-size:15px}
+.card .count{display:block;margin-top:14px;font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.count+.name{margin-top:4px}
+.card .brief{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .more{text-align:right;margin-top:40px}
 .more a{display:inline-block;padding:13px 28px;border:1px solid #fff4;border-radius:99px;color:#fff;font-weight:400;text-decoration:none}
 .more a:hover{background:var(--gold);border-color:var(--gold)}
@@ -103,23 +107,63 @@ footer a:hover{color:var(--gold)}
 dialog{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:94vh;text-align:center}
 dialog::backdrop{background:#0d0b0aeb}
 dialog img{max-width:92vw;max-height:80vh;margin:0 auto 14px}
+#big[open]{display:flex;flex-direction:column;align-items:center}
+#bigBox{min-height:0;max-width:100%;overflow-y:auto}
+#big:has(.slides) #bigBox{width:100%}
+#big #bigBox>img{max-height:72vh}
+#close{flex:none}
+#close:hover{background:var(--gold);border-color:var(--gold)}
+#big .about{display:block;max-width:44em;margin:0 auto;font-size:15px}
+.slides{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(4px,1.5vw,20px)}
+.stage{display:grid;place-items:center;min-height:min(60vh,50vw);touch-action:pan-y pinch-zoom}
+.slides img{max-width:100%;max-height:74vh;margin:0}
+.number{margin:12px 0 6px;font-size:13px;font-weight:400;letter-spacing:.14em;color:var(--gold)}
+dialog .turn{width:46px;height:46px;margin:0;padding:0;display:grid;place-items:center;border-color:#fff6}
+dialog .turn:hover{background:var(--gold);border-color:var(--gold)}
+.turn::before{content:"";width:10px;height:10px;border:solid;border-width:0 0 1.5px 1.5px;transform:translateX(2px) rotate(45deg)}
+.turn:last-child::before{transform:translateX(-2px) rotate(-135deg)}
+#big:has(.slides){width:94vw}
+#big{padding:4px}
 dialog button{margin:10px;padding:8px 20px;border:1px solid #fff;border-radius:99px}
-#reader{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;background:var(--dark);color:var(--text);text-align:left;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:80px}
+#reader{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;color:var(--text);text-align:left;background:radial-gradient(circle,#d3d3d30e 1px,transparent 1.5px) 50% 0/22px 22px var(--design);overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:80px}
 html:has(#reader[open]){overflow:hidden}
 #reader img{max-width:100%;max-height:none;margin:0}
-#reader .leave{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;background:var(--dark);padding:10px clamp(12px,3vw,40px)}
+#reader .leave{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;min-height:var(--bar);background:var(--dark);padding:8px 28px}
+#reader .leave span{font-size:17.6px;font-weight:700;letter-spacing:.03em}
 #reader .leave button{margin:0;border-color:#fff4;font-size:14px;font-weight:400}
 #reader .leave button:hover{background:var(--gold);border-color:var(--gold)}
-#reader article{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,72px) 24px 140px;font-size:18px;line-height:1.75}
+#reader article{max-width:1168px;margin:0 auto;padding:clamp(56px,8vw,120px) 24px 140px;font-size:17px;line-height:1.7}
 #story:focus{outline:0}
-#reader header{margin-bottom:44px}
-#reader h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
-#reader header p{margin-top:16px;color:var(--gold);font-size:15px;font-weight:400}
-.body>*+*,.body li>*,.body details>*+*,.body .indent>*+*,.body .callout>div>*+*,.body blockquote>*,.body .columns>div>*+*{margin-top:1.1em}
+#reader header{margin-bottom:clamp(40px,6vw,80px);text-align:center;display:flex;flex-direction:column-reverse;gap:24px}
+#reader h1{color:var(--gold);font-family:Raleway,Jost,sans-serif;font-size:clamp(2.3rem,6vw,5rem);font-weight:200;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+#reader header p{font-size:14px;font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+.body>*+*,.body .part>*+*,.body li>*,.body details>*+*,.body .indent>*+*,.body .callout>div>*+*,.body blockquote>*,.body .columns>div>*+*{margin-top:1.1em}
 .body h2,.body h3,.body h4,.body h5{font-weight:400;line-height:1.3;color:#fff}
 .body h5{margin:0}
 .body h2{font-size:1.75em}.body h3{font-size:1.38em}.body h4{font-size:1.15em}.body h5{font-size:1em}
-.body>h2{margin-top:2em}.body>h3,.body>h4,.body>h5{margin-top:1.7em}
+.body .part{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(56px,7vw,96px);padding-top:clamp(28px,3vw,40px);border-top:1px solid #fff2}
+.body .part>*{grid-column:2/-1;width:100%;max-width:44em;min-width:0}
+.body .part>.label{grid-column:1;margin:0;font-size:18px;font-weight:400;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.body .part>.label+*{margin-top:0}
+.body .part>:is(.pictures,.columns,.table-box,figure:has(video,iframe)){grid-column:1/-1;max-width:none}
+.body .part>.label+.pictures{margin-top:36px}
+.body .part>:is(h2,h3,h4,h5){margin-top:1.7em}
+.body .part.plain{display:block;border:0;padding:0}
+.body .part.plain>*{max-width:44em;margin-left:auto;margin-right:auto}
+.body .part.plain>:is(.pictures,.columns,.table-box,figure:has(video,iframe)){max-width:none}
+.body .part.plain .lead{max-width:36em;margin-top:0;font-size:clamp(18px,1.7vw,1.5rem);line-height:1.6;text-align:center;color:#fff;text-wrap:pretty}
+.body .part>.idea{margin-top:72px;color:var(--gold);font-family:Raleway,Jost,sans-serif;font-size:clamp(1.9rem,3.4vw,3rem);font-weight:200;line-height:1.2;font-feature-settings:"lnum"}
+.body .part>.label+.idea{margin-top:-.15em}
+.body .part>.idea+*{margin-top:20px}
+.body .part>.say{margin-top:1.4em;font-size:clamp(20px,2vw,1.75rem);font-weight:200;line-height:1.45;color:#fff;text-wrap:pretty}
+.body .note{margin-top:36px;padding-left:24px;border-left:2px solid var(--gold)}
+.body .note>:first-child{font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.body .note>:last-child{margin-top:6px;font-size:1.3em;line-height:1.45;color:#fff}
+.body .pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px;margin-bottom:56px}
+.body .part>.pictures:last-child{margin-bottom:0}
+.body .pictures>figure{grid-column:1/-1;margin:0}
+.body .pictures>.tall:has(+.tall),.body .pictures>.tall+.tall{grid-column:auto}
+.body .pictures>.tall img{max-width:min(100%,540px)}
 .body strong{font-weight:500}
 .body a{text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
 .body a:hover{color:var(--gold)}
@@ -131,14 +175,18 @@ html:has(#reader[open]){overflow:hidden}
 .body input{accent-color:var(--gold)}
 .body .indent{padding-left:1.4em;margin-top:.8em}
 .body blockquote{margin-left:0;margin-right:0;padding:.2em 0 .2em 1.2em;border-left:2px solid var(--gold);font-size:1.12em}
-.body .callout{display:flex;gap:14px;padding:18px 20px;border-radius:14px;background:#ffffff0f}
+.body .callout{padding:4px 0 4px 24px;border-left:2px solid var(--gold);color:#fff}
+.body .callout>.icon{display:none}
 .body .callout>div{min-width:0;flex:1}
 .body hr{border:0;border-top:1px solid #fff3;margin-top:2.4em;margin-bottom:2.4em}
 .body figure{margin-left:0;margin-right:0;margin-bottom:0}
-.body>figure{margin-top:2em;margin-bottom:2em}
-.body figure img{margin:0 auto!important;border-radius:14px}
+.body ol:not(ol ol,ul ol){list-style:none;padding:0;counter-reset:n var(--from,0)}
+.body ol:not(ol ol,ul ol)>li{counter-increment:n;position:relative;margin:0;padding:12px 0 12px 56px;border-top:1px solid #fff2}
+.body ol:not(ol ol,ul ol)>li:last-child{border-bottom:1px solid #fff2}
+.body ol:not(ol ol,ul ol)>li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;color:var(--gold);font-weight:400}
+.body figure img{margin:0 auto!important;border-radius:18px}
 .body .narrow img{max-width:min(100%,420px)!important}
-.body .cover{width:100%;max-height:70vh!important;object-fit:cover;border-radius:18px;margin-bottom:2.4em!important}
+.body>.cover{width:100%;border-radius:18px;margin-bottom:clamp(48px,7vw,96px)!important}
 .body figcaption{margin-top:10px;color:var(--quiet);font-size:14.5px;text-align:center}
 .body video,.body audio{display:block;width:100%;border-radius:14px}
 .body iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
@@ -157,9 +205,8 @@ html:has(#reader[open]){overflow:hidden}
 .body .contents{all:unset;display:block;margin-top:1.1em}
 .body .contents a{display:block;margin:0;padding:3px 0;font-size:16px;text-transform:none;letter-spacing:0}
 .body .contents .h3{padding-left:1.2em}.body .contents .h4,.body .contents .h5{padding-left:2.4em}
-.ink-gray{color:#a8a29b}.ink-brown{color:#c9a184}.ink-orange{color:#e59a54}.ink-yellow{color:#e0bd55}.ink-green{color:#86ba96}.ink-blue{color:#83b4dc}.ink-purple{color:#b99bdc}.ink-pink{color:#dd92b8}.ink-red{color:#ec8480}
-.body [class*="bg-"]{border-radius:6px}.body :is(p,h2,h3,h4,h5,blockquote)[class*="bg-"]{padding:8px 14px}.body span[class*="bg-"]{padding:1px 4px}
-.bg-gray{background:#4a4744!important}.bg-brown{background:#54402f!important}.bg-orange{background:#5e3d1c!important}.bg-yellow{background:#544519!important}.bg-green{background:#29472f!important}.bg-blue{background:#22425a!important}.bg-purple{background:#432f5a!important}.bg-pink{background:#572b43!important}.bg-red{background:#5e2b29!important}
+.body [class*="ink-"]{color:var(--gold)}.body .ink-gray{color:var(--quiet)}
+.body span[class*="bg-"]{color:var(--gold)}
 .noPicture{display:grid;place-items:center;height:100%;padding:28px;text-align:center;font-size:1.5em;font-weight:200;line-height:1.3;border:1px solid #fff3;border-radius:18px}
 .missing{display:grid;place-items:center;padding:20px;height:100%;min-height:160px;border:2px dashed var(--marker);color:var(--marker)}
 #problem{position:fixed;inset:auto 16px 16px;margin:auto;max-width:640px;background:#fff4d6;color:#3b2a00;border:2px solid #b97a00;padding:16px 20px;z-index:9;white-space:pre-line}
@@ -171,8 +218,11 @@ html:has(#reader[open]){overflow:hidden}
   .resume h2 span,.row>:last-child{grid-column:1}
   .row img{max-width:240px}
   .body .columns{grid-template-columns:1fr;gap:1.1em}
+  .body .part{display:block}
+  .body .part>.label{margin-bottom:24px}
+  .body .pictures{margin-top:36px;margin-bottom:36px}
 }
-@media(max-width:500px){.typing{font-size:9vw}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.cards,.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.slides{grid-template-columns:1fr 1fr}.stage{grid-column:1/-1;grid-row:1}.slides .turn{justify-self:end}.slides .turn:last-child{justify-self:start}.typing{font-size:9vw}.statement:not(:has(.marker)){padding-inline:28px}nav{justify-content:flex-end;padding-right:12px;font-size:10.7px}nav a+a{margin-left:16px}nav .logo{left:12px}.cards,.line,.line:not(:has(p)){grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.arrow{animation:none}}
 </style>
 </head>
@@ -181,7 +231,7 @@ html:has(#reader[open]){overflow:hidden}
 <main><div id="home"></div><div id="full" hidden></div></main>
 <footer id="foot"></footer>
 <dialog id="big" aria-label="Picture"><div id="bigBox"></div><button id="close">Close</button></dialog>
-<dialog id="reader" aria-label="Article"><div class="leave"><button id="leave">Close</button></div><article id="story" tabindex="-1"></article></dialog>
+<dialog id="reader" aria-label="Article"><div class="leave"><span id="owner"></span><button id="leave">Close</button></div><article id="story" tabindex="-1"></article></dialog>
 <div id="problem" role="alert" hidden></div>
 <script>
 // You do not need to edit this file. Change master.json and the page.json files instead.
@@ -234,17 +284,41 @@ function picture(file, alt, folder, version = fresh){
   return img;
 }
 const facts = p => [p.title, p.materials, p.date].filter(Boolean).join(" / "); // Artwork Name / Materials / Date created
+// The large picture. A project with more pictures gets arrows; arrow keys and swiping work too.
+let step = null;
+function showBig(p){
+  const all = p.pictures || (p.picture ? [p.picture] : []), many = all.length > 1;
+  const about = el('p', 'about', [facts(p), p.description].filter(Boolean).join(' · '));
+  if (!many) { step = null; $('bigBox').replaceChildren(...[all[0] && picture(all[0], p.title, p.folder, p.changed), about].filter(Boolean)); return; }
+  const slides = [], stage = el('div', 'stage'), number = el('p', 'number');
+  const load = n => slides[n] ||= picture(all[n], `${p.title || 'Picture'}, ${n + 1} of ${all.length}`, p.folder, p.changed);
+  const turn = (name, by) => { const b = el('button', 'turn'); b.setAttribute('aria-label', name); b.onclick = () => step(by); return b; };
+  number.setAttribute('aria-live', 'polite');
+  let now = 0;
+  step = by => {
+    now = (now + by + all.length) % all.length;
+    stage.replaceChildren(load(now));
+    load((now + 1) % all.length); // have the next one ready
+    number.textContent = `${now + 1} / ${all.length}`;
+  };
+  let from = null;
+  stage.ontouchstart = e => { from = e.touches.length === 1 ? e.touches[0].clientX : null; };
+  stage.ontouchend = e => { const by = from === null ? 0 : e.changedTouches[0].clientX - from; from = null; if (Math.abs(by) > 40) step(by < 0 ? 1 : -1); };
+  $('bigBox').replaceChildren(el('div', 'slides', turn('Previous picture', -1), stage, turn('Next picture', 1)), number, about);
+  step(0);
+}
 function card(p, i){
   const art = p.materials || p.date;
   const web = /^(https?:|www\.)/i.test(p.link || '');
   const [section, ...rest] = p.folder.split('/');
   const c = p.article ? link(' ', address(section, 'read', ...rest), 'card') : web ? link(' ', p.link, 'card') : el('button', 'card');
   c.replaceChildren(...[
-    el('span', 'frame', p.picture ? picture(p.picture, p.article ? '' : p.title, p.folder, p.changed) : p.article && el('span', 'noPicture', p.title || '')),
+    el('span', 'frame', p.picture ? picture(p.small || p.picture, p.article ? '' : p.title, p.folder, p.changed) : p.article && el('span', 'noPicture', p.title || '')),
+    p.pictures && el('span', 'count', `${p.pictures.length} images`),
     el('span', art ? 'name bold' : 'name', p.title || '', p.article ? el('span', 'quiet', 'Read') : web && el('span', '', '↗')),
-    p.materials && el('span', 'quiet', p.materials), p.date && el('span', 'quiet', p.date), p.description && el('span', 'quiet', p.description)].filter(Boolean));
+    p.materials && el('span', 'quiet', p.materials), p.date && el('span', 'quiet', p.date), section !== 'design' && p.description && el('span', 'quiet brief', p.description)].filter(Boolean));
   if (!web && !p.article) c.onclick = () => {
-    $('bigBox').replaceChildren(...[p.picture && picture(p.picture, p.title, p.folder, p.changed), el('p', '', [facts(p), p.description].filter(Boolean).join(' · '))].filter(Boolean));
+    showBig(p);
     $('big').showModal();
   };
   return c;
@@ -313,6 +387,38 @@ const draw = {
 };
 // An article is article.html in its project folder, made from a Notion page by notion.py.
 let reading = '';
+// Gives a Notion page the look of this website. The words, their order and the pictures stay as written.
+function arrange(nodes){
+  const parts = [el('section', 'part plain')], out = [];
+  const words = e => e.textContent.trim();
+  const lone = e => e?.tagName === 'P' && !e.querySelector('img,br');
+  for (const e of nodes) {
+    const now = parts.at(-1), last = now.lastElementChild;
+    const box = e.matches('.callout') && e.querySelector(':scope>div');
+    if (e.matches('img.cover')) out.push(e);
+    else if (e.tagName === 'H2' || (box && box.children.length === 1 && lone(box.firstElementChild) && words(box).length <= 40)) { // a new part of the page
+      const label = box ? el('h2', '', ...box.firstElementChild.childNodes) : e;
+      if (box && e.id) label.id = e.id;
+      label.className = 'label';
+      parts.push(el('section', 'part', label));
+    } else if (e.matches('figure.picture')) {
+      const img = e.querySelector('img'), size = () => e.classList.toggle('tall', img.naturalHeight > img.naturalWidth * 1.2);
+      if (img) { img.addEventListener('load', size); size(); }
+      if (last?.matches('.pictures')) last.append(e); else now.append(el('div', 'pictures', e));
+    } else if (lone(e) && last?.matches('p') && /:$/.test(words(last)) && words(last).length <= 30) { // "Key Takeaway:" and its text
+      const note = el('div', 'note'); last.replaceWith(note); note.append(last, e);
+    } else {
+      if (lone(e) && words(e).length <= 60 && e.children.length === 1 && e.firstElementChild.tagName === 'STRONG' && words(e.firstElementChild) === words(e)) {
+        const h = el('h3', 'idea', ...e.firstElementChild.childNodes); if (e.id) h.id = e.id; now.append(h); continue;
+      }
+      if (lone(e) && now === parts[0] && !last) e.classList.add('lead');
+      else if (lone(e) && /^["\u201c]/.test(words(e)) && words(e).length <= 260) e.classList.add('say');
+      if (e.tagName === 'OL' && e.start > 1) e.style.setProperty('--from', e.start - 1);
+      now.append(e);
+    }
+  }
+  return [...out, ...parts.filter(p => p.childNodes.length)];
+}
 async function openReader(folder){
   const p = parts.get(folder.split('/')[0])?.data?.projects?.find(p => p.folder === folder && p.article);
   const now = folder + (p ? JSON.stringify(p) : '');
@@ -322,6 +428,7 @@ async function openReader(folder){
   reading = now;
   const top = el('header', '', el('h1', '', p?.title || (p ? '' : 'This article is not here')), p?.date && el('p', '', p.date));
   const body = el('div', 'body');
+  $('owner').textContent = $('menu').querySelector('.logo')?.textContent || '';
   if (p) try {
     const page = new DOMParser().parseFromString(await read(`pages/${folder}/article.html`), 'text/html');
     const base = `pages/${folder.split('/').map(encodeURIComponent).join('/')}/`;
@@ -329,7 +436,7 @@ async function openReader(folder){
       const v = e.getAttribute(name);
       if (/^(files\/|cover\.)/.test(v)) e.setAttribute(name, `${base}${v}?v=${p.article}`);
     }
-    body.append(...page.body.childNodes);
+    body.append(...arrange([...page.body.children]));
   } catch (e) { body.append(el('p', '', 'The article could not be loaded. Please try again.')); if (reading === now) reading = folder; }
   if (!reading.startsWith(folder)) return; // another article was opened meanwhile
   $('story').replaceChildren(top, body);
@@ -411,11 +518,11 @@ function parse(text, file){
 // in pages/projects.json. With "tabs": true in page.json, the folders holding projects are the tabs.
 const tabName = f => f.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase()); // game-art -> Game Art
 async function projects(found, errors){
-  const list = await Promise.all((found?.projects || []).map(async ({ folder, tab, text, picture, changed, article }) => {
+  const list = await Promise.all((found?.projects || []).map(async ({ folder, tab, text, picture, pictures, small, changed, article }) => {
     const file = `pages/${folder}/${text}`;
     try { good.set(folder, text ? parse(await read(file), file) : {}); }
     catch (e) { errors.push(typeof e === 'string' ? e : `Something in ${file} is not in the expected form.`); }
-    return good.has(folder) && { ...good.get(folder), folder, tab: tabName(tab), picture, changed, article };
+    return good.has(folder) && { ...good.get(folder), folder, tab: tabName(tab), picture, pictures, small, changed, article };
   }));
   return list.filter(Boolean);
 }
@@ -462,6 +569,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', () => go('instant'));
 addEventListener('scroll', mark, { passive: true });
+addEventListener('keydown', e => { if ($('big').open && step && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
 $('close').onclick = () => $('big').close();
 $('leave').onclick = () => $('reader').close();
 $('reader').onclose = () => { // Close and Esc go back to the page underneath
